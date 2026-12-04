@@ -32,6 +32,11 @@ export const homeZh: HomeCopy = {
         tagline: "資產成長 × 療癒養成",
         description: "結合資產管理、投資成長與 3D 小島養成，陪你看見長期累積的力量。",
       },
+      travelJournal: {
+        name: "行旅手帳 Travel Journal",
+        tagline: "多人協作的旅行規劃與紀錄工具",
+        description: "從行程安排、旅行記帳到珍貴回憶，將每一次旅程整理成專屬的旅行手帳。",
+      },
     },
   },
   studio: {
@@ -50,7 +55,7 @@ export const homeZh: HomeCopy = {
     eyebrow: "BY THE NUMBERS",
     headline: "用累積與實踐，\n創造產品價值。",
     items: {
-      products: { label: "自有數位產品", unit: "個", detail: "MOSS · Kodo · TSUMU 養錢" },
+      products: { label: "自有數位產品", unit: "個", detail: "TSUMU 養錢 · Kodo · 行旅手帳" },
       expertise: { label: "專業領域", unit: "大", detail: "設計 · 體驗 · 開發 · 內容" },
       services: { label: "影片剪輯服務", unit: "種", detail: "長影音 · 活動 · 品牌 · 內容型" },
       users: { label: "累積使用者", unit: "" },
@@ -60,7 +65,7 @@ export const homeZh: HomeCopy = {
   testimonials: {
     eyebrow: "TESTIMONIALS",
     title: "使用者怎麼說",
-    description: "來自 MOSS、Kodo 與 TSUMU 使用者的真實回饋，\n是我們持續優化、打造更好體驗的動力。",
+    description: "來自 Kodo 與 TSUMU 使用者的真實回饋，\n是我們持續優化、打造更好體驗的動力。",
     prev: "上一則",
     next: "下一則",
   },
@@ -135,6 +140,12 @@ export const homeEn: HomeCopy = {
         tagline: "Asset growth × cozy companions",
         description: "Asset management, investment growth and a 3D island that celebrates long-term progress.",
       },
+      travelJournal: {
+        name: "Travel Journal",
+        tagline: "Collaborative trip planning & memory keeping",
+        description:
+          "From itineraries and shared planning to expenses and memories — turn every journey into your own travel journal.",
+      },
     },
   },
   studio: {
@@ -153,7 +164,7 @@ export const homeEn: HomeCopy = {
     eyebrow: "BY THE NUMBERS",
     headline: "Built through practice,\ncreating product value.",
     items: {
-      products: { label: "Own digital products", unit: "", detail: "MOSS · Kodo · TSUMU" },
+      products: { label: "Own digital products", unit: "", detail: "TSUMU · Kodo · Travel Journal" },
       expertise: { label: "Areas of expertise", unit: "", detail: "Design · UX · Dev · Content" },
       services: { label: "Film editing services", unit: "", detail: "Long-form · Event · Brand · Content" },
       users: { label: "Total users", unit: "" },
@@ -163,7 +174,7 @@ export const homeEn: HomeCopy = {
   testimonials: {
     eyebrow: "TESTIMONIALS",
     title: "What users say",
-    description: "Real feedback from MOSS, Kodo and TSUMU users\nkeeps us improving and building better experiences.",
+    description: "Real feedback from Kodo and TSUMU users\nkeeps us improving and building better experiences.",
     prev: "Previous",
     next: "Next",
   },

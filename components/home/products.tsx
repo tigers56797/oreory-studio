@@ -25,6 +25,11 @@ const tones: Record<HomeProductId, { card: string; accent: string; badge: string
     accent: "text-[#2f6b4f]",
     badge: "bg-[#2f6b4f]",
   },
+  travelJournal: {
+    card: "border-[#ead9c8] bg-[linear-gradient(150deg,#fffaf3_0%,#f4ebe2_55%,#efe4f4_100%)]",
+    accent: "text-[#8b5e3c]",
+    badge: "bg-[#8b5e3c]",
+  },
 };
 
 export function Products() {
@@ -85,27 +90,37 @@ export function Products() {
                     →
                   </span>
 
-                  {product.imageFit === "phone" ? (
-                    <div className="absolute right-5 -bottom-10 w-[38%] max-w-[150px] rotate-[5deg] overflow-hidden rounded-[1.4rem] border-[5px] border-white bg-white shadow-card transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]">
-                      <div className="relative aspect-[9/19]">
+                  {product.image ? (
+                    product.imageFit === "phone" ? (
+                      <div className="absolute right-5 -bottom-10 w-[38%] max-w-[150px] rotate-[5deg] overflow-hidden rounded-[1.4rem] border-[5px] border-white bg-white shadow-card transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]">
+                        <div className="relative aspect-[9/19]">
+                          <Image
+                            src={product.image}
+                            alt=""
+                            fill
+                            className="object-cover object-top"
+                            sizes="150px"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="absolute -right-2 -bottom-3 aspect-square w-[54%] max-w-[210px] transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]">
                         <Image
                           src={product.image}
                           alt=""
                           fill
-                          className="object-cover object-top"
-                          sizes="150px"
+                          className="object-contain drop-shadow-[0_16px_24px_rgba(40,60,40,0.16)]"
+                          sizes="210px"
                         />
                       </div>
-                    </div>
+                    )
                   ) : (
-                    <div className="absolute -right-2 -bottom-3 aspect-square w-[54%] max-w-[210px] transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]">
-                      <Image
-                        src={product.image}
-                        alt=""
-                        fill
-                        className="object-contain drop-shadow-[0_16px_24px_rgba(40,60,40,0.16)]"
-                        sizes="210px"
-                      />
+                    <div className="absolute right-5 -bottom-10 w-[38%] max-w-[150px] rotate-[5deg] overflow-hidden rounded-[1.4rem] border-[5px] border-white bg-[linear-gradient(170deg,#fff7ef,#efe4f4)] shadow-card transition-transform duration-300 ease-[var(--ease-out)] group-hover:scale-[1.04]">
+                      <div className="relative flex aspect-[9/19] items-center justify-center">
+                        <span className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-white ${tone.badge}`}>
+                          ✈
+                        </span>
+                      </div>
                     </div>
                   )}
                 </Link>

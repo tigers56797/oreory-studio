@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useLocale } from "@/components/providers/locale-provider";
 import { kodoMedia } from "@/lib/content/kodo";
 import { mossMedia } from "@/lib/content/moss";
+import { travelJournalMedia } from "@/lib/content/travel-journal";
 import { tsumuMedia } from "@/lib/content/tsumu";
 
 type FloatCardProps = {
@@ -52,7 +53,7 @@ function FloatCard({
   );
 }
 
-type CompositionTone = "moss" | "kodo" | "tsumu";
+type CompositionTone = "moss" | "kodo" | "tsumu" | "travelJournal";
 
 const auroraLayers: Record<CompositionTone, string[]> = {
   moss: [
@@ -67,6 +68,11 @@ const auroraLayers: Record<CompositionTone, string[]> = {
   tsumu: [
     "-top-8 right-0 h-[65%] w-[70%] bg-[radial-gradient(circle_at_center,rgba(170,220,185,0.45),transparent_68%)] blur-2xl",
     "bottom-0 left-[-5%] h-[50%] w-[55%] bg-[radial-gradient(circle_at_center,rgba(190,225,245,0.45),transparent_70%)] blur-3xl",
+  ],
+  travelJournal: [
+    "-top-8 right-0 h-[65%] w-[70%] bg-[radial-gradient(circle_at_center,rgba(255,220,190,0.48),transparent_68%)] blur-2xl",
+    "bottom-0 left-[-5%] h-[50%] w-[55%] bg-[radial-gradient(circle_at_center,rgba(210,220,255,0.42),transparent_70%)] blur-3xl",
+    "top-[40%] right-[18%] h-[38%] w-[42%] bg-[radial-gradient(circle_at_center,rgba(230,210,245,0.35),transparent_70%)] blur-3xl",
   ],
 };
 
@@ -255,6 +261,58 @@ function TsumuComposition() {
   );
 }
 
+function TravelJournalComposition() {
+  const { dictionary } = useLocale();
+  const copy = dictionary.home.products.items.travelJournal;
+  const screen = travelJournalMedia.heroScreen;
+  const logo = travelJournalMedia.logo;
+
+  return (
+    <div className="relative mx-auto h-[420px] w-full max-w-[36rem] sm:h-[480px] lg:mx-0 lg:h-[540px] lg:max-w-none">
+      <AuroraWash tone="travelJournal" />
+      <div className="absolute top-1/2 left-1/2 z-20 w-[min(48%,230px)] -translate-x-1/2 -translate-y-[48%] sm:w-[min(44%,250px)]">
+        <div className="overflow-hidden rounded-[1.55rem] border-[5px] border-[#2a2118] bg-[#2a2118] shadow-[0_22px_40px_rgba(80,50,30,0.16)]">
+          <div className="relative aspect-[9/19] overflow-hidden rounded-[1.15rem] bg-[linear-gradient(170deg,#fff8ef_0%,#f3e8ff_55%,#e8f2ff_100%)]">
+            {screen ? (
+              <Image
+                src={screen}
+                alt={copy.name}
+                fill
+                className="object-cover object-top"
+                sizes="(max-width: 640px) 48vw, 250px"
+                priority
+              />
+            ) : (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/80 text-xl shadow-soft">
+                  ✈
+                </span>
+                <p className="text-sm font-semibold text-[#8b5e3c]">{copy.name}</p>
+                <p className="text-[12px] leading-relaxed text-foreground-muted">{copy.tagline}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="hero-float-card absolute top-[14%] right-[2%] z-30 flex max-w-[12rem] items-center gap-2.5 rounded-2xl border border-white/70 bg-white/75 px-3.5 py-2.5 shadow-soft backdrop-blur-md sm:right-[4%]">
+        {logo ? (
+          <Image
+            src={logo}
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-lg object-cover"
+          />
+        ) : null}
+        <div className="min-w-0">
+          <p className="truncate text-[12px] font-semibold text-foreground">{copy.name}</p>
+          <p className="truncate text-[11px] text-foreground-muted">{copy.tagline}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 type HeroCompositionProps = {
   tone: CompositionTone;
   active: boolean;
@@ -273,6 +331,8 @@ export function HeroComposition({ tone, active }: HeroCompositionProps) {
         <MossComposition />
       ) : tone === "kodo" ? (
         <KodoComposition />
+      ) : tone === "travelJournal" ? (
+        <TravelJournalComposition />
       ) : (
         <TsumuComposition />
       )}

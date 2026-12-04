@@ -8,16 +8,17 @@ import { LocaleSwitch } from "@/components/navbar/locale-switch";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { brandLogos, homeLinks } from "@/lib/content/home";
+import { brandLogos, homeLinks, homeProductRoutes } from "@/lib/content/home";
 import { kodoLinks } from "@/lib/content/kodo";
 import { mossLinks } from "@/lib/content/moss";
+import { isProductVisible, visibleProductIds } from "@/lib/content/products";
+import { travelJournalLinks } from "@/lib/content/travel-journal";
 import { tsumuLinks } from "@/lib/content/tsumu";
 
-const productLinks = [
-  { id: "moss", href: "/moss" },
-  { id: "kodo", href: "/kodo" },
-  { id: "tsumu", href: "/tsumu" },
-] as const;
+const productLinks = visibleProductIds().map((id) => ({
+  id,
+  href: homeProductRoutes[id],
+}));
 
 function getScrollY() {
   return window.scrollY || document.documentElement.scrollTop || 0;
@@ -90,9 +91,10 @@ const linkActive = "bg-foreground text-white shadow-soft";
 export function Navbar() {
   const { dictionary } = useLocale();
   const pathname = usePathname();
-  const isMoss = pathname.startsWith("/moss");
+  const isMoss = pathname.startsWith("/moss") && isProductVisible("moss");
   const isKodo = pathname.startsWith("/kodo");
   const isTsumu = pathname.startsWith("/tsumu");
+  const isTravelJournal = pathname.startsWith("/travel-journal");
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -225,6 +227,15 @@ export function Navbar() {
       className="!bg-[var(--tsumu-primary)] !px-4 !py-2 !text-[12px] !text-white hover:!bg-[var(--tsumu-primary-hover)]"
     >
       {dictionary.tsumuPage.hero.primaryCta}
+    </Button>
+  ) : isTravelJournal && travelJournalLinks.app ? (
+    <Button
+      href={travelJournalLinks.app}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="!bg-[var(--tj-primary)] !px-4 !py-2 !text-[12px] !text-white hover:!bg-[var(--tj-primary-hover)]"
+    >
+      {dictionary.travelJournalPage.hero.primaryCta}
     </Button>
   ) : null;
 

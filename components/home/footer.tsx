@@ -8,13 +8,13 @@ import { Container } from "@/components/ui/container";
 import { LineIcon, MailIcon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/section";
 import { siteContact } from "@/lib/contact";
-import { brandLogos, homeLinks } from "@/lib/content/home";
+import { brandLogos, homeLinks, homeProductRoutes, type HomeProductId } from "@/lib/content/home";
+import { visibleProductIds } from "@/lib/content/products";
 
-const productLinks = [
-  { href: "/moss", key: "moss" as const },
-  { href: "/kodo", key: "kodo" as const },
-  { href: "/tsumu", key: "tsumu" as const },
-];
+const productLinks = visibleProductIds().map((key) => ({
+  href: homeProductRoutes[key],
+  key,
+}));
 
 const otherLinks = [
   { href: "/films", key: "films" as const },
@@ -67,11 +67,10 @@ function DarkFooter() {
   const columns = [
     {
       title: copy.products,
-      links: [
-        { label: dictionary.nav.moss, href: "/moss" },
-        { label: dictionary.nav.kodo, href: "/kodo" },
-        { label: dictionary.nav.tsumu, href: "/tsumu" },
-      ],
+      links: productLinks.map((link) => ({
+        label: dictionary.nav[link.key],
+        href: link.href,
+      })),
     },
     {
       title: copy.studio,

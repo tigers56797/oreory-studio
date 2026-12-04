@@ -38,7 +38,7 @@ export type HomeCopy = {
   products: {
     eyebrow: string;
     title: string;
-    items: Record<"moss" | "kodo" | "tsumu", HomeProductCopy>;
+    items: Record<"moss" | "kodo" | "tsumu" | "travelJournal", HomeProductCopy>;
   };
   studio: {
     eyebrow: string;
@@ -105,6 +105,7 @@ export type Dictionary = {
     moss: string;
     kodo: string;
     tsumu: string;
+    travelJournal: string;
     films: string;
     studio: string;
     contact: string;
@@ -304,6 +305,11 @@ export type Dictionary = {
     };
   };
   mossPage: {
+    unpublished: {
+      title: string;
+      description: string;
+      backHome: string;
+    };
     meta: {
       title: string;
       description: string;
@@ -550,6 +556,88 @@ export type Dictionary = {
       title: string;
       items: Record<
         "what" | "mobile" | "free" | "manage" | "privacy",
+        { question: string; answer: string }
+      >;
+    };
+    support: {
+      title: string;
+      description: string;
+      feedback: { title: string; description: string; cta: string };
+      email: { title: string; description: string };
+      privacy: { title: string; description: string; cta: string; pending: string };
+    };
+  };
+  travelJournalPage: {
+    meta: {
+      title: string;
+      description: string;
+    };
+    hero: {
+      name: string;
+      headline: string;
+      description: string;
+      primaryCta: string;
+      primaryPending: string;
+      secondaryCta: string;
+      highlights: string[];
+      screenPending: string;
+    };
+    value: {
+      title: string;
+      items: Record<"organize" | "collaborate" | "memories", { title: string; description: string }>;
+    };
+    features: {
+      title: string;
+      items: Record<
+        "trips" | "itinerary" | "flights" | "expense" | "collab" | "journal",
+        { title: string; description: string }
+      >;
+    };
+    showcase: {
+      title: string;
+      description: string;
+      prev: string;
+      next: string;
+      pending: string;
+      items: Record<
+        "home" | "itinerary" | "transport" | "expense" | "journal" | "map",
+        { title: string; description: string }
+      >;
+    };
+    experience: {
+      eyebrow: string;
+      title: string;
+      description: string;
+      points: string[];
+    };
+    updates: {
+      title: string;
+      viewAll: string;
+      collapse: string;
+      latest: string;
+      empty: string;
+      labels: {
+        added: string;
+        improved: string;
+        fixed: string;
+      };
+    };
+    testimonials: {
+      title: string;
+      ratingLabel: string;
+      totalLabel: string;
+      viewAll: string;
+      collapse: string;
+      emptyTitle: string;
+      emptyDescription: string;
+      shareCta: string;
+      shareSubject: string;
+      feedbackCta: string;
+    };
+    faq: {
+      title: string;
+      items: Record<
+        "free" | "collab" | "devices" | "photos" | "share" | "storage",
         { question: string; answer: string }
       >;
     };

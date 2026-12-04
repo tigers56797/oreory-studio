@@ -14,6 +14,7 @@ const slideDot: Record<HomeProductId, string> = {
   moss: "bg-[#8b74ff]",
   kodo: "bg-[#f29a4a]",
   tsumu: "bg-[#4f9a6e]",
+  travelJournal: "bg-[#8b5e3c]",
 };
 
 function HighlightedLine({ text, highlight }: { text: string; highlight: string }) {

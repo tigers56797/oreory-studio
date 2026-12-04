@@ -2,6 +2,7 @@ import type { Dictionary, Locale } from "./types";
 import { homeEn, homeZh } from "./home";
 import { kodoPageEn, kodoPageZh } from "./kodo";
 import { mossPageEn, mossPageZh } from "./moss";
+import { travelJournalPageEn, travelJournalPageZh } from "./travel-journal";
 import { tsumuPageEn, tsumuPageZh } from "./tsumu";
 
 const zhTW: Dictionary = {
@@ -10,6 +11,7 @@ const zhTW: Dictionary = {
     moss: "MOSS",
     kodo: "Kodo",
     tsumu: "TSUMU 養錢",
+    travelJournal: "行旅手帳",
     films: "影片製作",
     studio: "關於我們",
     contact: "聯繫我們",
@@ -358,6 +360,7 @@ const zhTW: Dictionary = {
   mossPage: mossPageZh,
   kodoPage: kodoPageZh,
   tsumuPage: tsumuPageZh,
+  travelJournalPage: travelJournalPageZh,
 };
 
 const en: Dictionary = {
@@ -366,6 +369,7 @@ const en: Dictionary = {
     moss: "MOSS",
     kodo: "Kodo",
     tsumu: "TSUMU",
+    travelJournal: "Travel Journal",
     films: "Films",
     studio: "About",
     contact: "Contact",
@@ -726,6 +730,7 @@ const en: Dictionary = {
   mossPage: mossPageEn,
   kodoPage: kodoPageEn,
   tsumuPage: tsumuPageEn,
+  travelJournalPage: travelJournalPageEn,
 };
 
 export const dictionaries: Record<Locale, Dictionary> = {

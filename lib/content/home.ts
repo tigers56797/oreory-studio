@@ -1,13 +1,15 @@
 /**
- * Homepage V3 content.
+ * Homepage V3 / V4 content.
  * Leave values `null` / arrays empty until the real asset, URL or data is confirmed.
  */
 import type { Locale } from "@/lib/i18n";
 import { kodoMedia } from "@/lib/content/kodo";
 import { mossMedia } from "@/lib/content/moss";
+import { isProductVisible, visibleProductIds, type ProductId } from "@/lib/content/products";
+import { travelJournalMedia } from "@/lib/content/travel-journal";
 import { tsumuMedia } from "@/lib/content/tsumu";
 
-export type HomeProductId = "moss" | "kodo" | "tsumu";
+export type HomeProductId = ProductId;
 
 export const brandLogos = {
   horizontal: "/images/brand/oreory-logo-horizontal.png",
@@ -16,39 +18,60 @@ export const brandLogos = {
   symbolRainbow: "/images/brand/oreory-logo-symbol-rainbow.png",
 } as const;
 
-export const homeProducts: {
+export const homeProductRoutes: Record<HomeProductId, string> = {
+  moss: "/moss",
+  kodo: "/kodo",
+  tsumu: "/tsumu",
+  travelJournal: "/travel-journal",
+};
+
+const homeProductsCatalog: {
   id: HomeProductId;
   href: string;
   logo: string | null;
-  image: string;
+  image: string | null;
   imageFit: "phone" | "illustration";
 }[] = [
   {
-    id: "moss",
-    href: "/moss",
-    logo: mossMedia.heroLogo,
-    image: mossMedia.heroPhone,
-    imageFit: "phone",
+    id: "tsumu",
+    href: homeProductRoutes.tsumu,
+    logo: tsumuMedia.logo,
+    image: tsumuMedia.mascotExplorer,
+    imageFit: "illustration",
   },
   {
     id: "kodo",
-    href: "/kodo",
-    /** No official Kodo logo asset yet */
+    href: homeProductRoutes.kodo,
     logo: null,
     image: kodoMedia.experience.knowledge,
     imageFit: "phone",
   },
   {
-    id: "tsumu",
-    href: "/tsumu",
-    logo: tsumuMedia.logo,
-    image: tsumuMedia.mascotExplorer,
-    imageFit: "illustration",
+    id: "travelJournal",
+    href: homeProductRoutes.travelJournal,
+    logo: travelJournalMedia.logo,
+    image: travelJournalMedia.heroScreen,
+    imageFit: "phone",
+  },
+  {
+    id: "moss",
+    href: homeProductRoutes.moss,
+    logo: mossMedia.heroLogo,
+    image: mossMedia.heroPhone,
+    imageFit: "phone",
   },
 ];
 
-/** Homepage hero carousel order */
-export const homeHeroSlides: HomeProductId[] = ["moss", "kodo", "tsumu"];
+/** Public homepage product cards — filtered by productVisibility */
+export const homeProducts = homeProductsCatalog.filter((product) => isProductVisible(product.id));
+
+/** Homepage hero carousel order (visible products only) */
+export const homeHeroSlides: HomeProductId[] = visibleProductIds([
+  "tsumu",
+  "kodo",
+  "travelJournal",
+  "moss",
+]);
 
 export const homeLinks = {
   products: "#products",
@@ -57,22 +80,16 @@ export const homeLinks = {
   contact: "/contact",
   films: "/films",
   allArticles: "/articles" as string | null,
-  /** Official sponsorship platform URL — pending */
   donate: null as string | null,
-  /** Terms of use page — pending */
   terms: null as string | null,
-  /** Studio privacy policy page — pending */
   privacy: null as string | null,
 } as const;
 
-/** Stats render only when `value` is confirmed. */
 export type HomeStatId = "products" | "expertise" | "services" | "users" | "updates";
 
 export const homeStats: { id: HomeStatId; value: number | null }[] = [
   { id: "products", value: homeProducts.length },
-  /** Studio expertise items: product, experience, development, content */
   { id: "expertise", value: 4 },
-  /** Film editing service types listed on /films */
   { id: "services", value: 5 },
   { id: "users", value: null },
   { id: "updates", value: null },
@@ -82,17 +99,15 @@ export type HomeTestimonial = {
   product: HomeProductId;
   quote: Record<Locale, string>;
   name: string;
-  /** Only with the user's permission */
   role?: Record<Locale, string>;
-  /** Optional avatar under /public; falls back to the name initial */
   avatar?: string;
 };
 
 /**
  * Content from the homepage V3 design reference — replace with verified user reviews.
- * The section stays hidden while empty.
+ * Public surface filters by productVisibility.
  */
-export const homeTestimonials: HomeTestimonial[] = [
+export const homeTestimonialsAll: HomeTestimonial[] = [
   {
     product: "moss",
     quote: {
@@ -122,15 +137,22 @@ export const homeTestimonials: HomeTestimonial[] = [
   },
 ];
 
+export const homeTestimonials = homeTestimonialsAll.filter((item) => isProductVisible(item.product));
+
 export type HomeArticle = {
   slug: string;
   title: string;
   category: string;
-  /** ISO date, only when published */
   date?: string;
   cover?: string;
   href: string;
+  /** Optional product association for visibility filtering */
+  product?: HomeProductId;
 };
 
-/** Published articles, newest first. Placeholder cards render while empty. */
-export const homeArticles: HomeArticle[] = [];
+/** Full article catalog — keep MOSS entries for future restore */
+export const homeArticlesAll: HomeArticle[] = [];
+
+export const homeArticles = homeArticlesAll.filter(
+  (article) => !article.product || isProductVisible(article.product),
+);

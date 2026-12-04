@@ -1,6 +1,11 @@
 import type { Dictionary } from "./types";
 
 export const mossPageZh: Dictionary["mossPage"] = {
+  unpublished: {
+    title: "產品暫未公開",
+    description: "MOSS 目前暫停公開展示，敬請期待後續開放。",
+    backHome: "← 回到首頁",
+  },
   meta: {
     title: "MOSS",
     description:
@@ -134,6 +139,11 @@ export const mossPageZh: Dictionary["mossPage"] = {
 };
 
 export const mossPageEn: Dictionary["mossPage"] = {
+  unpublished: {
+    title: "Coming soon",
+    description: "MOSS is temporarily unavailable for public viewing. Please check back later.",
+    backHome: "← Back to home",
+  },
   meta: {
     title: "MOSS",
     description:

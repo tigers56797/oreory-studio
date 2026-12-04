@@ -29,6 +29,11 @@ const tones: Record<HomeProductId, { label: string; quote: string; avatar: strin
     quote: "text-[#3f9a4f]/20",
     avatar: "bg-[linear-gradient(140deg,#e8f6ea,#cdeccf)] text-[#2f6b4f]",
   },
+  travelJournal: {
+    label: "text-[#8b5e3c]",
+    quote: "text-[#8b5e3c]/20",
+    avatar: "bg-[linear-gradient(140deg,#fff4e8,#efe0f3)] text-[#8b5e3c]",
+  },
 };
 
 function KodoGlyph() {

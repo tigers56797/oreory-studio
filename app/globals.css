@@ -67,6 +67,27 @@
   --background: #faf7f0;
 }
 
+:root {
+  --tj-primary: #8b5e3c;
+  --tj-primary-hover: #734c30;
+  --tj-primary-soft: #f6eee6;
+  --tj-primary-muted: #e8d7c7;
+  --tj-peach: #ffe8dc;
+  --tj-lavender: #efe4f4;
+  --tj-sky: #e7f1ff;
+}
+
+.travel-journal-page {
+  --tj-primary: #8b5e3c;
+  --tj-primary-hover: #734c30;
+  --tj-primary-soft: #f6eee6;
+  --tj-primary-muted: #e8d7c7;
+  --tj-peach: #ffe8dc;
+  --tj-lavender: #efe4f4;
+  --tj-sky: #e7f1ff;
+  --background: #faf7f2;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
